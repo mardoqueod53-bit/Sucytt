@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi enamorada? 🧸🍳</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+        }
+
+        .oso-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin: 15px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #siBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            z-index: 999;
+        }
+
+        #siBtn:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://previews.123rf.com/images/kitoul/kitoul2305/kitoul230500014/204525203-cute-bear-chef-with-chef-hat-and-apron-vector-illustration.jpg" class="oso-img" alt="">
+        
+        <h1 id="pregunta">¿Quieres ser mi enamorada? ❤️</h1>
+
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">¡SÍ! 😍</button>
+            <button id="noBtn" onmouseover="moverBoton()" onclick="moverBoton()">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        function aceptar() {
+            document.getElementById('pregunta').innerHTML = "¡SABÍA QUE DIRÍAS QUE SÍ! 🧸💖";
+            document.getElementById('siBtn').style.display = "none";
+            document.getElementById('noBtn').style.display = "none";
+            
+            setTimeout(() => {
+                // Reemplaza TU_NUMERO por el tuyo, ej: 51987654321
+                window.location.href = "https://wa.me/TU_NUMERO?text=¡SÍ QUIERO SER TU ENAMORADA! 😍🧸";
+            }, 1500);
+        }
+
+        function moverBoton() {
+            const btn = document.getElementById('noBtn');
+            // Mueve el botón a una posición aleatoria para que sea difícil de clickear
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = "fixed";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+    </script>
+</body>
+</html>
